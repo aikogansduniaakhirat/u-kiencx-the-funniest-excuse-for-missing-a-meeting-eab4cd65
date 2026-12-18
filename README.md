@@ -14,21 +14,23 @@ MAKEFUN_OUTPUT_DIR=out node main.ts
 
 ## The line
 
-> I missed the meeting because I was updating my status to 'in a meeting', which took longer than the meeting.
+> I was marked optional on the invite, so I took the option.
 
-The setup is deliberately boring: a man at his desk, doing the smallest piece of
-office admin there is. The turn arrives after the comma, and it costs him nothing
-to admit because it sounds like diligence — the announcement of the meeting
-outlasted the meeting. The boss gets the laugh on the first read, and the excuse
-technically never blames anyone but the status field.
+The setup is deliberately bureaucratic: the invite itself handed out permission, so
+nothing was forgotten, only declined. The turn arrives on the last two words, where
+"optional" folds into "option", and the boss laughs at the loophole rather than at
+a lie. It is short enough to say in one breath, which is the whole point.
 
 ## How the entry is protected
 
-`main.ts` is stdlib-only, deterministic and offline. Before it writes a byte it
-checks the line against the published brief — one sentence, at most 20 words,
-under the 150-character gate, printable ASCII, a setup that names the meeting, a
-turn that opens with `which`, the quoted status intact, and none of the recycled
-excuse phrases. It then writes `entry.txt` and reads the bytes back to prove the
-file on disk is exactly the string the judge sees.
+`main.ts` is stdlib-only, deterministic and offline. It holds the sentence as three
+named parts — the artifact it names (`the invite`), the permission it claims
+(`optional`), and the choice it took (`the option`) — and refuses to write a byte
+until the composed line passes the published brief: no line break, printable ASCII,
+1 to 145 characters, at most 16 words, exactly one terminal mark with no internal
+sentence break, `invite` and `option` present literally, and none of the recycled
+excuse phrases (traffic, dog, printer, mute, sorry, my bad). It then writes
+`entry.txt` and reads the bytes back to prove the file on disk is exactly the string
+the judge sees.
 
 MIT licensed.
